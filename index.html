@@ -587,7 +587,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="view" id="draw-view">
             <p class="kicker">С наступающим Новым годом!<svg aria-hidden="true"><use href="#i-rays"/></svg></p>
             <h1 class="display">Тайный<br><em>Санта<span class="title-dot">.</span></em></h1>
-            <p class="intro">Девять человек, девять подарков.<br>Для кого один из них будет от вас?</p>
+            <p class="intro">Восемь человек, восемь подарков.<br>Для кого один из них будет от вас?</p>
             <form id="draw-form" autocomplete="off" novalidate>
               <label for="name-input">Впишите ваше имя</label>
               <div class="form-row">
@@ -679,8 +679,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h2>Ход жеребьёвки<span aria-hidden="true">.</span></h2>
         </div>
         <div class="progress-group">
-          <div class="progress-label"><span id="remaining-count" aria-live="polite" aria-atomic="true">Осталось игроков: 9 из 9</span><svg aria-hidden="true"><use href="#i-tag"/></svg></div>
-          <div class="track"><progress id="progress-bar" aria-label="Сколько участников уже вытянули жребий" max="9" value="0"></progress><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="progress-label"><span id="remaining-count" aria-live="polite" aria-atomic="true">Осталось игроков: 8 из 8</span><svg aria-hidden="true"><use href="#i-tag"/></svg></div>
+          <div class="track"><progress id="progress-bar" aria-label="Сколько участников уже вытянули жребий" max="8" value="0"></progress><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
         </div>
         <button id="reset-btn" class="reset" type="button"><svg aria-hidden="true"><use href="#i-reset"/></svg>Начать жеребьевку заново</button>
       </section>
@@ -713,7 +713,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    для доверенной компании: инструменты разработчика не являются границей доступа. */
 (() => {
   "use strict";
-  const roster = Object.freeze(["Влад","Диана","Артем","Данил","Саша","Денис","Лилия","Илья","Максим"]);
+  const roster = Object.freeze(["Влад","Диана","Артем","Данил","Денис","Лилия","Илья","Катя"]);
   const n = roster.length, all = (1 << n) - 1;
   const key = "black-christmas:secret-santa:v1";
   const normalize = s => s.trim().toLocaleLowerCase("ru").replace(/ё/g,"е");
@@ -744,16 +744,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         [p[i],p[j]] = [p[j],p[i]];
       }
     } while (p.some((v,i)=>v===i) || (previous && p.every((v,i)=>v===previous.p[i])));
-    return {v:1,p,seen:0};
+    return {v:2,p,seen:0};
+  }
+  // Ключ сохранён намеренно, чтобы старая открытая вкладка не продолжила
+  // раздавать результаты из прежнего состава после подтверждения нового раунда.
+  class RosterChanged extends Error {constructor(state){super("roster changed");this.state=state;}}
+  function validRound(s, version, size) {
+    return !!s && s.v===version && Array.isArray(s.p) && s.p.length===size &&
+      s.p.every((v,i)=>Number.isInteger(v) && v>=0 && v<size && v!==i) &&
+      new Set(s.p).size===size && Number.isInteger(s.seen) && s.seen>=0 && s.seen<=(1<<size)-1;
   }
   function read() {
     const raw = window.localStorage.getItem(key);
     if (raw === null) return null;
     const s = JSON.parse(raw);
-    if (!s || s.v!==1 || !Array.isArray(s.p) || s.p.length!==n ||
-      !s.p.every((v,i)=>Number.isInteger(v) && v>=0 && v<n && v!==i) ||
-      new Set(s.p).size!==n || !Number.isInteger(s.seen) || s.seen<0 || s.seen>all)
-      throw Error("invalid round");
+    if(validRound(s,1,9)) throw new RosterChanged(s);
+    if(!validRound(s,2,n)) throw Error("invalid round");
     return s;
   }
   function save(s) {
@@ -800,6 +806,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     notice.hidden=false;
     notice.textContent="Не удалось прочитать или сохранить жеребьёвку. Проверьте, разрешено ли браузеру локальное хранение. Для новой игры подтвердите сброс.";
   }
+  function rosterChanged() {
+    clearPrivate(); lastState=null; fault=true;
+    draw.hidden=false; reveal.hidden=true; final.hidden=true;
+    input.disabled=true; submit.disabled=true;
+    message.textContent=""; input.removeAttribute("aria-invalid");
+    count.textContent="Новый состав: "+n+" игроков";
+    if(progress){progress.max=n;progress.value=0;progress.removeAttribute("aria-valuetext");}
+    notice.hidden=false;
+    notice.textContent="Состав участников изменился. Старые пары больше не подходят. Чтобы начать жеребьёвку на 8 человек, нажмите «Начать жеребьевку заново» и подтвердите сброс.";
+  }
+  function reportFailure(error) {
+    if(error instanceof RosterChanged) rosterChanged(); else failed();
+  }
   function invalid(text) {
     message.textContent=text; input.setAttribute("aria-invalid","true");
     input.disabled=false; focusOn(input);
@@ -817,7 +836,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const ticket=generation;
     try {
       await locked(()=>{ if(ticket===generation) fn(); });
-    } catch { if(ticket===generation) failed(); }
+    } catch(error) { if(ticket===generation) reportFailure(error); }
     finally {
       busy=false; reset.disabled=false;
       submit.disabled=fault || shown || draw.hidden; input.disabled=fault || shown || draw.hidden;
@@ -825,7 +844,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   function init() {
     return action(()=>{
-      let s=read();
+      let s;
+      try {s=read();} catch(error) {
+        // Невскрытый раунд можно заменить автоматически. Если хотя бы одна
+        // карточка открывалась, сохраняем старую запись до явного подтверждения.
+        if(error instanceof RosterChanged && error.state.seen===0) s=save(newRound(null));
+        else throw error;
+      }
       if(!s) {
         if(initialized) throw Error("round removed");
         s=save(newRound(null));
@@ -854,7 +879,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   hide.addEventListener("click",()=>{
     if(!shown) return;
     clearPrivate(); reveal.hidden=true;
-    try { ready(live(),true); } catch { failed(); }
+    try { ready(live(),true); } catch(error) { reportFailure(error); }
   });
   reset.addEventListener("click",()=>{
     if(busy || dialog.open) return;
@@ -884,13 +909,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const current=live();
       if(shown && lastState && current.seen===lastState.seen && current.p.every((v,i)=>v===lastState.p[i])) return;
       closeDialog(); ready(current);
-    } catch { closeDialog(); failed(); }
+    } catch(error) { closeDialog(); reportFailure(error); }
   });
   window.addEventListener("pagehide",()=>{
     ++generation; clearPrivate(); reveal.hidden=true; closeDialog(); message.textContent="";
   });
   window.addEventListener("pageshow",e=>{
-    if(e.persisted) { try {ready(live());} catch {failed();} }
+    if(e.persisted) { try {ready(live());} catch(error) {reportFailure(error);} }
     input.value="";
   });
   void init();
