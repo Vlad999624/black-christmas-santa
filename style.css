@@ -75,7 +75,10 @@ body:has(#round:target) .navigation [href="#round"],body:has(#rules:target) .nav
   margin:clamp(25px,1.9vw,44px) 0 0;color:var(--muted);
   font-size:clamp(20px,1.5vw,31px);line-height:1.45;letter-spacing:-.035em
 }
-#draw-form{margin-top:clamp(26px,2.1vw,43px);max-width:740px}
+#draw-form,#invite-help .btn-primary{margin-top:clamp(26px,2.1vw,43px);max-width:100%}
+#draw-form{max-width:740px}
+#invite-help .intro{max-width:34ch}
+#invite-help .btn-primary:hover{background:var(--lilac-hi)}
 #draw-form label{
   display:block;margin-bottom:10px;font-size:clamp(16px,1.05vw,22px);
   color:#e7e2ee;font-weight:700;letter-spacing:-.015em
@@ -143,56 +146,16 @@ button:disabled,#name-input:disabled{opacity:.64;cursor:default}
     100%{transform:translate3d(9px,110cqh,0)}
   }
 }
-.scene-model{
-  display:block;position:absolute;isolation:isolate;
-  padding:0;border:1px solid transparent;border-radius:20%;
-  background:transparent;touch-action:manipulation;transition:border-color .25s
-}
-.scene-model img{
-  display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;
-  transform-origin:center;transition:scale .45s var(--ease)
-}
-.scene-model:hover img,.scene-model:focus-visible img{scale:1.07}
-.scene-model:active img{scale:.98}
-.scene-model:focus-visible{outline-offset:1px}
-.model-badge{
-  position:absolute;right:4%;bottom:4%;background:#17141e;border:1px solid #6b5b80;
-  color:#d5c0fa;padding:3px 7px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.01em;
-  opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s;
-  pointer-events:none;z-index:6
-}
-.scene-model:hover .model-badge,.scene-model:focus-visible .model-badge{opacity:1;transform:translateY(0)}
-.mascot{width:76%;height:96%;left:12%;top:1%;z-index:2}
-.mascot img{animation:float-main 7.5s ease-in-out infinite both}
-.prop{z-index:3}
-.prop img{animation:float-prop 8s ease-in-out infinite both}
-.prop-flake{width:20%;height:21%;left:0;top:21%;--angle:-11deg}
-.prop-flake img{animation-delay:-.8s}
-.prop-ball{width:22%;height:23%;right:0;top:7%;--angle:10deg}
-.prop-ball img{animation-delay:-3.9s}
-.prop-tree{width:23%;height:38%;left:0;bottom:2%;--angle:-3deg}
-.prop-tree img{animation-delay:-2.3s}
-.prop-bell{width:19%;height:21%;right:1%;top:36%;--angle:-7deg}
-.prop-bell img{animation-delay:-4.4s}
-.prop-gift{width:23%;height:24%;right:0;bottom:3%;--angle:5deg}
-.prop-gift img{animation-delay:-2.8s}
+.scene-canvas img{position:absolute;object-fit:contain;pointer-events:none}
+.mascot{width:76%;height:96%;left:12%;top:1%;z-index:2;animation:float-main 7.5s ease-in-out infinite both}
+.prop{z-index:3;animation:float-prop 8s ease-in-out infinite both}
+.prop-flake{width:20%;height:21%;left:0;top:21%;--angle:-11deg;animation-delay:-.8s}
+.prop-ball{width:22%;height:23%;right:0;top:7%;--angle:10deg;animation-delay:-3.9s}
+.prop-tree{width:23%;height:38%;left:0;bottom:2%;--angle:-3deg;animation-delay:-2.3s}
+.prop-bell{width:19%;height:21%;right:1%;top:36%;--angle:-7deg;animation-delay:-4.4s}
+.prop-gift{width:23%;height:24%;right:0;bottom:3%;--angle:5deg;animation-delay:-2.8s}
 @keyframes float-main{0%,100%{transform:translateY(0) rotate(-.9deg)}50%{transform:translateY(-2.2%) rotate(.9deg)}}
 @keyframes float-prop{0%,100%{transform:translateY(0) rotate(var(--angle))}50%{transform:translateY(-6%) rotate(calc(var(--angle) + 6deg))}}
-.scene-caption{
-  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px 17px;
-  margin-top:5px;text-align:center;color:#b8b2c4;font-size:clamp(13px,.9vw,17px)
-}
-.scene-hint{display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.scene-hint svg{width:12px;height:12px;color:var(--lilac);flex-shrink:0}
-.motion-control{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;color:var(--fine);min-height:44px}
-.motion-control input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.motion-switch{display:block;width:33px;height:19px;border:1px solid #766582;background:#2d2736;border-radius:20px;position:relative;transition:background .2s}
-.motion-switch::after{content:"";position:absolute;width:13px;height:13px;top:2px;left:2px;border-radius:50%;background:#d7c6f4;transition:transform .2s}
-.motion-control input:checked + .motion-switch{background:#a890ca;border-color:#a890ca}
-.motion-control input:checked + .motion-switch::after{transform:translateX(14px);background:#17121f}
-.motion-control input:focus-visible + .motion-switch{outline:2px solid var(--lilac-hi);outline-offset:3px}
-body:has(#motion-toggle:not(:checked)) :is(.orbits,.scene-model img,.snowfall i,.kicker svg,.celebration i){animation:none!important}
-body:has(#motion-toggle:not(:checked)) .snowfall{display:none}
 
 /* Состояния игры. Данные и управление остаются в неизменном santa.js. */
 .recipient-card{
@@ -296,7 +259,6 @@ body:has(#motion-toggle:not(:checked)) .snowfall{display:none}
   .display{font-size:clamp(70px,8.75vw,102px)}
   .form-row{max-width:390px}
   .kicker{font-size:20px}
-  .scene-caption{font-size:13px;gap:0 14px}
   .round-panel{grid-template-columns:1fr 1fr;gap:13px 25px}
   .reset{grid-column:2;justify-self:start;min-height:46px;padding:11px 15px}
   .progress-group{align-self:end}
@@ -341,8 +303,6 @@ body:has(#motion-toggle:not(:checked)) .snowfall{display:none}
   #name-input{font-size:18px;height:60px}
   #draw-btn,#hide-btn{font-size:17px;min-height:60px;padding-inline:16px}
   .privacy-note{font-size:13px}
-  .scene-caption{font-size:13px;gap:0 9px}
-  .scene-hint{max-width:100%}
   .scene-canvas{aspect-ratio:640/505}
   .round-panel{grid-template-columns:1fr;gap:17px;padding-block:24px}
   .round-summary{grid-row:auto}
@@ -377,15 +337,10 @@ body:has(#motion-toggle:not(:checked)) .snowfall{display:none}
   .privacy-note svg{margin-top:2px}
   #draw-btn,#hide-btn{font-size:16px;gap:8px;padding-inline:13px}
   #draw-btn svg,#hide-btn svg{width:20px;height:20px}
-  .scene-hint{font-size:12px}
-  .scene-caption{gap:0 8px}
-  .scene-model .model-badge{font-size:9px;padding:2px 6px}
-}
-@media(hover:none){
-  .scene-model .model-badge{opacity:.86;transform:none}
-  .scene-model:hover img{scale:1}
+  #invite-help .btn-primary{font-size:16px;padding-inline:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .snowfall,.motion-control{display:none}
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+  .mascot,.prop,.orbits,.kicker svg,.snowfall i{animation-duration:35s}
+  .celebration{display:none}
 }

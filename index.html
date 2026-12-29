@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d0c12">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Новогодняя жеребьёвка. Введите своё имя и узнайте, кому вы дарите подарок.">
+  <meta name="description" content="Откройте личную ссылку от организатора и узнайте, кому вы дарите подарок.">
   <title>Тайный Санта · Black Christmas</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="style.css?v=6">
   <script defer src="config.js"></script>
-  <script defer src="santa.js"></script>
-  <script defer src="viewer.js"></script>
+  <script defer src="santa.js?v=6"></script>
 </head>
 <body>
   <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -44,8 +42,11 @@
           <div class="view" id="draw-view">
             <p class="kicker">С наступающим Новым годом!<svg aria-hidden="true"><use href="#i-rays"/></svg></p>
             <h1 class="display">Тайный<br><em>Санта<span class="title-dot">.</span></em></h1>
-            <p class="intro">Девять человек, девять подарков.<br>Для кого один из них будет от вас?</p>
-            <form id="draw-form" autocomplete="off" novalidate>
+            <div id="invite-help">
+              <p class="intro">Чтобы вытянуть жребий, откройте личную ссылку от организатора.</p>
+              <a class="btn-primary" href="#round">Посмотреть ход жеребьёвки</a>
+            </div>
+            <form id="draw-form" autocomplete="off" novalidate hidden>
               <label for="name-input">Впишите ваше имя</label>
               <div class="form-row">
                 <div class="field"><svg aria-hidden="true"><use href="#i-user"/></svg><input id="name-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="64" enterkeyhint="go" aria-describedby="form-message" placeholder="Ваше имя"></div>
@@ -53,7 +54,7 @@
               </div>
               <p id="form-message" class="form-message" role="alert"></p>
             </form>
-            <p class="privacy-note"><svg aria-hidden="true"><use href="#i-seal"/></svg>Имя получателя откроется только один раз.</p>
+            <p class="privacy-note"><svg aria-hidden="true"><use href="#i-seal"/></svg>Карточку можно открыть только один раз.</p>
           </div>
 
           <div class="view" id="reveal-view" hidden>
@@ -77,7 +78,7 @@
           <noscript><p class="storage-message">Для жеребьёвки включите JavaScript в браузере.</p></noscript>
         </div>
 
-        <figure class="scene" aria-label="Интерактивная новогодняя коллекция">
+        <figure class="scene" aria-hidden="true">
           <div class="scene-canvas">
             <svg class="sky" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
               <g class="orbits" fill="none" stroke="#484053" stroke-width=".92">
@@ -120,17 +121,13 @@
               <i style="--x:76%;--t:20s;--d:-17s;--size:2px;--alpha:0.44"></i>
               <i style="--x:46%;--t:16s;--d:-3s;--size:4px;--alpha:0.54"></i>
             </div>
-            <button type="button" class="scene-model mascot" data-model="mascot" aria-label="Рассмотреть 3D-модель: робот-Санта" title="Робот-Санта в 3D"><img src="assets/santa-mascot.webp" width="1480" height="1540" alt="" fetchpriority="high" decoding="async"><span class="model-badge" aria-hidden="true">3D</span></button>
-            <button type="button" class="scene-model prop prop-flake" data-model="snowflake" aria-label="Рассмотреть 3D-модель: снежинка" title="Снежинка в 3D"><img src="assets/santa-snowflake.webp" width="864" height="864" alt="" decoding="async"><span class="model-badge" aria-hidden="true">3D</span></button>
-            <button type="button" class="scene-model prop prop-ball" data-model="ornament" aria-label="Рассмотреть 3D-модель: ёлочный шар" title="Ёлочный шар в 3D"><img src="assets/santa-ornament.webp" width="864" height="864" alt="" decoding="async"><span class="model-badge" aria-hidden="true">3D</span></button>
-            <button type="button" class="scene-model prop prop-tree" data-model="tree" aria-label="Рассмотреть 3D-модель: ёлка" title="Ёлка в 3D"><img src="assets/santa-tree.webp" width="864" height="864" alt="" decoding="async"><span class="model-badge" aria-hidden="true">3D</span></button>
-            <button type="button" class="scene-model prop prop-bell" data-model="bell" aria-label="Рассмотреть 3D-модель: колокольчик" title="Колокольчик в 3D"><img src="assets/santa-bell.webp" width="864" height="864" alt="" decoding="async"><span class="model-badge" aria-hidden="true">3D</span></button>
-            <button type="button" class="scene-model prop prop-gift" data-model="present" aria-label="Рассмотреть 3D-модель: подарок" title="Подарок в 3D"><img src="assets/santa-present.webp" width="864" height="864" alt="" decoding="async"><span class="model-badge" aria-hidden="true">3D</span></button>
+            <img class="mascot" src="assets/santa-mascot.webp" width="1480" height="1540" alt="" fetchpriority="high" decoding="async">
+            <img class="prop prop-flake" src="assets/santa-snowflake.webp" width="864" height="864" alt="" decoding="async">
+            <img class="prop prop-ball" src="assets/santa-ornament.webp" width="864" height="864" alt="" decoding="async">
+            <img class="prop prop-tree" src="assets/santa-tree.webp" width="864" height="864" alt="" decoding="async">
+            <img class="prop prop-bell" src="assets/santa-bell.webp" width="864" height="864" alt="" decoding="async">
+            <img class="prop prop-gift" src="assets/santa-present.webp" width="864" height="864" alt="" decoding="async">
           </div>
-          <figcaption class="scene-caption">
-            <span class="scene-hint"><svg aria-hidden="true"><use href="#i-star"/></svg>Нажмите на 3D-модель, чтобы рассмотреть</span>
-            <label class="motion-control"><input type="checkbox" id="motion-toggle" checked><span class="motion-switch" aria-hidden="true"></span><span class="motion-label">Анимации</span></label>
-          </figcaption>
         </figure>
       </section>
 
@@ -149,7 +146,7 @@
       <section id="rules" class="rules" aria-labelledby="rules-title">
         <div class="rules-top"><p class="eyebrow">Тайный Санта</p><h2 id="rules-title">Как играть<span aria-hidden="true">.</span></h2></div>
         <ol class="steps">
-          <li><div class="step-top"><svg aria-hidden="true"><use href="#i-user"/></svg><span aria-hidden="true">01</span></div><h3>Представьтесь</h3><p>Введите своё имя. Каждый может вытянуть жребий один раз.</p></li>
+          <li><div class="step-top"><svg aria-hidden="true"><use href="#i-user"/></svg><span aria-hidden="true">01</span></div><h3>Откройте приглашение</h3><p>Перейдите по личной ссылке от организатора и введите своё имя.</p></li>
           <li><div class="step-top"><svg aria-hidden="true"><use href="#i-mail"/></svg><span aria-hidden="true">02</span></div><h3>Запомните имя</h3><p>На карточке вы увидите, кому подарить подарок.</p></li>
           <li><div class="step-top"><svg aria-hidden="true"><use href="#i-pass"/></svg><span aria-hidden="true">03</span></div><h3>Скройте карточку</h3><p>Счётчик покажет, сколько человек ещё не открыли карточку.</p></li>
         </ol>
@@ -162,7 +159,7 @@
     <div class="modal">
       <p class="eyebrow"><svg aria-hidden="true"><use href="#i-reset"/></svg>Новый круг</p>
       <h2 id="dialog-title">Начать заново?</h2>
-      <p id="dialog-description">Все участники получат новые пары. Прежние карточки будут удалены.</p>
+      <p id="dialog-description">Прежние карточки и ссылки перестанут действовать. Понадобится разослать новые приглашения.</p>
       <div id="organizer" hidden>
         <label for="reset-code">Код организатора</label>
         <input type="password" id="reset-code" autocomplete="off" maxlength="64" aria-describedby="reset-error">
