@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d0c12">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Откройте личную ссылку от организатора и узнайте, кому вы дарите подарок.">
+  <meta name="description" content="Введите своё имя и узнайте, кому вы дарите подарок.">
   <title>Тайный Санта · Black Christmas</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script defer src="config.js"></script>
-  <script defer src="santa.js?v=6"></script>
+  <script defer src="santa.js?v=7"></script>
 </head>
 <body>
   <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -42,11 +42,8 @@
           <div class="view" id="draw-view">
             <p class="kicker">С наступающим Новым годом!<svg aria-hidden="true"><use href="#i-rays"/></svg></p>
             <h1 class="display">Тайный<br><em>Санта<span class="title-dot">.</span></em></h1>
-            <div id="invite-help">
-              <p class="intro">Чтобы вытянуть жребий, откройте личную ссылку от организатора.</p>
-              <a class="btn-primary" href="#round">Посмотреть ход жеребьёвки</a>
-            </div>
-            <form id="draw-form" autocomplete="off" novalidate hidden>
+            <p class="intro">Девять человек, девять подарков.<br>Кому достанется ваш?</p>
+            <form id="draw-form" autocomplete="off" novalidate>
               <label for="name-input">Впишите ваше имя</label>
               <div class="form-row">
                 <div class="field"><svg aria-hidden="true"><use href="#i-user"/></svg><input id="name-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="64" enterkeyhint="go" aria-describedby="form-message" placeholder="Ваше имя"></div>
@@ -146,7 +143,7 @@
       <section id="rules" class="rules" aria-labelledby="rules-title">
         <div class="rules-top"><p class="eyebrow">Тайный Санта</p><h2 id="rules-title">Как играть<span aria-hidden="true">.</span></h2></div>
         <ol class="steps">
-          <li><div class="step-top"><svg aria-hidden="true"><use href="#i-user"/></svg><span aria-hidden="true">01</span></div><h3>Откройте приглашение</h3><p>Перейдите по личной ссылке от организатора и введите своё имя.</p></li>
+          <li><div class="step-top"><svg aria-hidden="true"><use href="#i-user"/></svg><span aria-hidden="true">01</span></div><h3>Представьтесь</h3><p>Введите только своё имя. У каждого участника один ход.</p></li>
           <li><div class="step-top"><svg aria-hidden="true"><use href="#i-mail"/></svg><span aria-hidden="true">02</span></div><h3>Запомните имя</h3><p>На карточке вы увидите, кому подарить подарок.</p></li>
           <li><div class="step-top"><svg aria-hidden="true"><use href="#i-pass"/></svg><span aria-hidden="true">03</span></div><h3>Скройте карточку</h3><p>Счётчик покажет, сколько человек ещё не открыли карточку.</p></li>
         </ol>
@@ -159,7 +156,7 @@
     <div class="modal">
       <p class="eyebrow"><svg aria-hidden="true"><use href="#i-reset"/></svg>Новый круг</p>
       <h2 id="dialog-title">Начать заново?</h2>
-      <p id="dialog-description">Прежние карточки и ссылки перестанут действовать. Понадобится разослать новые приглашения.</p>
+      <p id="dialog-description">Прежние карточки будут удалены. Сайт заново распределит получателей для всех участников.</p>
       <div id="organizer" hidden>
         <label for="reset-code">Код организатора</label>
         <input type="password" id="reset-code" autocomplete="off" maxlength="64" aria-describedby="reset-error">

@@ -8,25 +8,11 @@
   const count = el("remaining-count"), progress = el("progress-bar"), notice = el("storage-message");
   const reset = el("reset-btn"), dialog = el("reset-dialog"), code = el("reset-code");
   const confirm = el("reset-confirm"), cancel = el("reset-cancel"), resetError = el("reset-error");
-  const help = el("invite-help");
   let state, pending, timer, request;
-  let invite;
   let busy = false;
 
-  function readInvite() {
-    const key = new URLSearchParams(location.hash.slice(1)).get("invite");
-    if (key === null) return;
-    history.replaceState(null, "", location.pathname + location.search);
-    invite = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(key) ? key : null;
-    pending = null;
-    input.value = recipient.textContent = "";
-    clearError();
-    if (state) render();
-  }
   function controls() {
-    help.hidden = !!invite;
-    form.hidden = !invite;
-    input.disabled = submit.disabled = busy || !state || draw.hidden || !invite;
+    input.disabled = submit.disabled = busy || !state || draw.hidden;
     reset.disabled = busy || !state;
     confirm.disabled = cancel.disabled = code.disabled = busy;
   }
@@ -55,7 +41,7 @@
     controls();
   }
   function focusForm() {
-    (final.hidden ? (invite ? input : help.querySelector("a")) : final.querySelector("h2")).focus({preventScroll:true});
+    (final.hidden ? input : final.querySelector("h2")).focus({preventScroll:true});
   }
 
   async function rpc(body, signal) {
@@ -93,9 +79,9 @@
       if (changed || data.error === "changed") {
         closeDialog();
         recipient.textContent = input.value = "";
-        pending = invite = null;
+        pending = null;
         clearError();
-        if (!resetting || data.error) showNotice("Начался новый круг. Откройте новую ссылку от организатора.");
+        if (!resetting || data.error) showNotice("Начался новый круг. Введите своё имя ещё раз.");
       } else if (resetting && data.error) {
         resetError.textContent = "Проверьте код организатора.";
         code.value = "";
@@ -104,10 +90,9 @@
         clearError();
         input.value = "";
         if (data.recipient) {
-          invite = null;
           recipient.textContent = data.recipient;
         } else {
-          message.textContent = data.error === "used" ? "Вы уже открывали карточку." : "Проверьте имя и личную ссылку от организатора.";
+          message.textContent = data.error === "used" ? "Вы уже открывали карточку." : "Имя не найдено в списке участников.";
           input.setAttribute("aria-invalid","true");
         }
       }
@@ -133,10 +118,6 @@
     }
   }
 
-  readInvite();
-  window.addEventListener("hashchange", () => {
-    if (location.hash.startsWith("#invite=")) location.reload();
-  });
   controls();
   progress.removeAttribute("value");
   if (!config?.url || !config.publishableKey?.startsWith("sb_publishable_")) {
@@ -148,7 +129,7 @@
   input.addEventListener("input", clearError);
   form.addEventListener("submit", event => {
     event.preventDefault();
-    if (submit.disabled || !invite) return;
+    if (submit.disabled) return;
     const name = input.value.trim().toLowerCase().replace(/ё/g,"е");
     if (!name) {
       message.textContent = "Введите своё имя.";
@@ -156,7 +137,7 @@
       input.focus();
       return;
     }
-    if (pending?.p_name !== name) pending = {p_round:state.round, p_name:name, p_ticket:crypto.randomUUID(), p_invite:invite};
+    if (pending?.p_name !== name) pending = {p_round:state.round, p_name:name, p_ticket:crypto.randomUUID()};
     void sync(pending);
   });
   hide.addEventListener("click", () => {
@@ -190,7 +171,7 @@
   window.addEventListener("pagehide", () => {
     clearTimeout(timer);
     request?.abort();
-    request = pending = invite = null;
+    request = pending = null;
     busy = false;
     closeDialog();
     clearError();

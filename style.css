@@ -75,10 +75,7 @@ body:has(#round:target) .navigation [href="#round"],body:has(#rules:target) .nav
   margin:clamp(25px,1.9vw,44px) 0 0;color:var(--muted);
   font-size:clamp(20px,1.5vw,31px);line-height:1.45;letter-spacing:-.035em
 }
-#draw-form,#invite-help .btn-primary{margin-top:clamp(26px,2.1vw,43px);max-width:100%}
-#draw-form{max-width:740px}
-#invite-help .intro{max-width:34ch}
-#invite-help .btn-primary:hover{background:var(--lilac-hi)}
+#draw-form{margin-top:clamp(26px,2.1vw,43px);max-width:740px}
 #draw-form label{
   display:block;margin-bottom:10px;font-size:clamp(16px,1.05vw,22px);
   color:#e7e2ee;font-weight:700;letter-spacing:-.015em
@@ -337,7 +334,6 @@ button:disabled,#name-input:disabled{opacity:.64;cursor:default}
   .privacy-note svg{margin-top:2px}
   #draw-btn,#hide-btn{font-size:16px;gap:8px;padding-inline:13px}
   #draw-btn svg,#hide-btn svg{width:20px;height:20px}
-  #invite-help .btn-primary{font-size:16px;padding-inline:14px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
