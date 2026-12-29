@@ -6,6 +6,7 @@
   const draw = el("draw-view"), reveal = el("reveal-view"), final = el("final-view");
   const message = el("form-message"), recipient = el("recipient-name"), hide = el("hide-btn");
   const count = el("remaining-count"), progress = el("progress-bar"), notice = el("storage-message");
+  const ticks = document.querySelector(".ticks");
   const reset = el("reset-btn"), dialog = el("reset-dialog"), code = el("reset-code");
   const confirm = el("reset-confirm"), cancel = el("reset-cancel"), resetError = el("reset-error");
   let state, pending, timer, request;
@@ -35,7 +36,10 @@
     draw.hidden = !reveal.hidden || complete;
     const label = "Осталось игроков: " + state.remaining + "/" + state.total;
     if (count.textContent !== label) count.textContent = label;
-    progress.max = state.total;
+    if (ticks.childElementCount !== state.total) {
+      progress.max = state.total;
+      ticks.replaceChildren(...Array.from({length:state.total}, () => document.createElement("i")));
+    }
     progress.value = state.total - state.remaining;
     progress.setAttribute("aria-valuetext", "Жребий вытянули: " + progress.value + " из " + state.total);
     controls();
@@ -52,7 +56,7 @@
     });
     if (!res.ok) throw Error("HTTP " + res.status);
     const data = await res.json();
-    if (!data?.round || data.total !== 9 || !Number.isInteger(data.remaining) ||
+    if (!data?.round || !Number.isInteger(data.total) || data.total < 2 || data.total > 100 || !Number.isInteger(data.remaining) ||
         data.remaining < 0 || data.remaining > data.total) throw Error("Invalid response");
     return data;
   }
